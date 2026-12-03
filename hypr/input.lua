@@ -23,6 +23,12 @@ hl.gesture({
 	action = "workspace",
 })
 
+hl.config({
+  gestures = {
+    workspace_swipe_invert = false,   -- false is the default direction
+  },
+})
+
 -- This touchpad feels wrong with the default pointer acceleration
 hl.device({
 	name = "pixa3854:00-093a:0274-touchpad",
