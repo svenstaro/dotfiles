@@ -195,5 +195,5 @@ scrambleimage() {
 }
 
 claude-work() {
-  CLAUDE_CONFIG_DIR=~/.claude-work claude "$@"
+  SHELL=/bin/bash CLAUDE_CONFIG_DIR=~/.claude-work claude "$@"
 }
