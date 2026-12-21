@@ -1,7 +1,10 @@
 #!/bin/bash
 
-# I considered also using --new-session but it seems safe to not provide this
-# since recent versions of linux.
+# Conditionally hide a .env file
+if [[ -e ".env" ]]; then
+  hide_env="--ro-bind /dev/null $PWD/.env"
+fi
+
 bwrap \
     --unshare-all \
     --share-net \
@@ -49,5 +52,6 @@ bwrap \
     {#- Mount current dir read-write #}
     --dir "$PWD" \
     --bind "$PWD" "$PWD" \
+    ${hide_env} \
     --chdir "$PWD" \
     opencode --standalone "$@"

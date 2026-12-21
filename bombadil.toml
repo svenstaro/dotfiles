@@ -77,7 +77,7 @@ warbar_style = { source = "waybar/style.css", target = ".config/waybar/style.css
 
 # opencode = { source = "opencode/opencode.jsonc", target = ".config/opencode/opencode.jsonc" }
 # opencode_agents = { source = "opencode/AGENTS.md", target = ".config/opencode/AGENTS.md" }
-# opencode_bwrap = { source = "bin/opencode-bwrap.sh", target = "bin/opencode-bwrap" }
+opencode_bwrap = { source = "bin/opencode-bwrap.sh", target = "bin/opencode-bwrap" }
 pkgbuild_autofix = { source = "bin/pkgbuild-autofix.sh", target = "bin/pkgbuild-autofix" }
 nvim_bwrap = { source = "bin/nvim-bwrap.sh", target = "bin/nvim-bwrap" }
 
@@ -150,7 +150,7 @@ warbar_style = { source = "waybar/style.css", target = ".config/waybar/style.css
 
 # opencode = { source = "opencode/opencode.jsonc", target = ".config/opencode/opencode.jsonc" }
 # opencode_agents = { source = "opencode/AGENTS.md", target = ".config/opencode/AGENTS.md" }
-# opencode_bwrap = { source = "bin/opencode-bwrap.sh", target = "bin/opencode-bwrap" }
+opencode_bwrap = { source = "bin/opencode-bwrap.sh", target = "bin/opencode-bwrap" }
 pkgbuild_autofix = { source = "bin/pkgbuild-autofix.sh", target = "bin/pkgbuild-autofix" }
 bwrap_localdir = { source = "bin/bwrap-localdir.sh", target = "bin/bwrap-localdir" }
 
