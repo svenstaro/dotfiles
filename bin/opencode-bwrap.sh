@@ -1,8 +1,9 @@
 #!/bin/bash
 
 # Conditionally hide a .env file
-if [[ -e ".env" ]]; then
-  hide_env="--ro-bind /dev/null $PWD/.env"
+hide_env=()
+if [[ -f ".env" ]]; then
+  hide_env=(--ro-bind /dev/null "$PWD/.env")
 fi
 
 bwrap \
@@ -53,6 +54,6 @@ bwrap \
     {#- Mount current dir read-write #}
     --dir "$PWD" \
     --bind "$PWD" "$PWD" \
-    ${hide_env} \
+    "${hide_env[@]}" \
     --chdir "$PWD" \
     opencode --standalone "$@"
