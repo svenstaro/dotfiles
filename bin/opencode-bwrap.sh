@@ -47,7 +47,8 @@ bwrap \
     --bind-try "$HOME/.cache/opencode" "$HOME/.cache/opencode" \
     --bind-try "$HOME/.local/share/opencode" "$HOME/.local/share/opencode" \
     --bind-try "$HOME/.local/state/opencode" "$HOME/.local/state/opencode" \
-    --bind-try "$HOME/.config/opencode" "$HOME/.config/opencode" \
+    --ro-bind-try "$HOME/.config/opencode" "$HOME/.config/opencode" \
+    --ro-bind-try "$HOME/.dotfiles/.dots/opencode" "$HOME/.dotfiles/.dots/opencode" \
     \
     {#- Mount current dir read-write #}
     --dir "$PWD" \
