@@ -1,38 +1,61 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "halogen-qwen3.8-flash-next",
-  "provider": {
-    "llama.cpp (neo)": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "llama-server (neo)",
-      "options": {
-        "baseURL": "http://neo.bee-universe.ts.net:1234"
+  "model": "halogen (morpheus)/halogen-qwen3.8-flash-next",
+  "providers": {
+    "basalt (neo)": {
+      "name": "basalt (neo)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://neo.bee-universe.ts.net:5555/v1"
       },
       "models": {
-        "qwen3.8-27b": {
-          "name": "qwen3.8-27b",
+        "mistral5": {
+          "name": "mistral5",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
           "limit": {
-            "context": 131072,
+            "context": 1048576,
             "output": 16384
           }
         }
       }
     },
     "halogen (morpheus)": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "halogen (morpheus)",
-      "options": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
         "baseURL": "https://agentgateway.pseudoform.org/v1"
       },
       "models": {
         "halogen-qwen3.8-flash-next": {
           "name": "halogen-qwen3.8-flash-next",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
           "limit": {
             "context": 262144,
             "output": 16384
           }
+        },
+        "flux2-klein-4b": {
+          "name": "flux2-klein-4b",
+          "type": "image",
+          "package": "@opencode/ai/providers/openai/images",
+          "capabilities": { "input": ["text", "image"], "output": ["image"] },
+          "body": { "size": "1024x1024" }
         }
       }
+    }
+  },
+  "experimental": {
+    "todo": true,
+    "image_generate": {
+      "model": "halogen (morpheus)/flux2-klein-4b"
     }
   }
 }
