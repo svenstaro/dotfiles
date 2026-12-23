@@ -12,3 +12,6 @@ enter_accept = true
 [daemon]
 enabled = true
 autostart = true
+
+[search]
+recency_score_multiplier = 1.5
